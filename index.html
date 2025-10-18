@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบทะเบียนคุมทุนการศึกษา - โรงเรียนบ้านกิ่วพร้าว</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- SweetAlert2 -->
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.32/dist/sweetalert2.min.css" rel="stylesheet">
+    <!-- Loading Overlay -->
+    <link href="https://cdn.jsdelivr.net/npm/gasparesganga-jquery-loading-overlay@2.1.7/dist/loadingoverlay.min.css" rel="stylesheet">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            box-sizing: border-box;
+            font-family: 'Sarabun', sans-serif;
+            background: linear-gradient(135deg, #e3f2fd 0%, #fff9c4 100%);
+            min-height: 100%;
+        }
+        
+        .navbar-brand {
+            font-family: 'Kanit', sans-serif;
+            font-weight: 600;
+        }
+        
+        .header-section {
+            background: linear-gradient(135deg, #81d4fa 0%, #fff59d 100%);
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .school-logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .system-title {
+            font-family: 'Kanit', sans-serif;
+            font-weight: 700;
+            color: #1565c0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, #4fc3f7 0%, #fff176 100%);
+            border-radius: 15px 15px 0 0 !important;
+            font-family: 'Kanit', sans-serif;
+            font-weight: 600;
+            color: #1565c0;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #42a5f5 0%, #ffeb3b 100%);
+            border: none;
+            border-radius: 10px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #66bb6a 0%, #c8e6c9 100%);
+            border: none;
+            border-radius: 10px;
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, #ffa726 0%, #ffe0b2 100%);
+            border: none;
+            border-radius: 10px;
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #ef5350 0%, #ffcdd2 100%);
+            border: none;
+            border-radius: 10px;
+        }
+        
+        .table {
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .table thead th {
+            background: linear-gradient(135deg, #81d4fa 0%, #fff59d 100%);
+            border: none;
+            font-family: 'Kanit', sans-serif;
+            font-weight: 600;
+            color: #1565c0;
+        }
+        
+        .pagination .page-link {
+            border-radius: 8px;
+            margin: 0 2px;
+            border: none;
+            color: #1565c0;
+        }
+        
+        .pagination .page-item.active .page-link {
+            background: linear-gradient(135deg, #42a5f5 0%, #ffeb3b 100%);
+            border: none;
+        }
+        
+        .form-control, .form-select {
+            border-radius: 10px;
+            border: 2px solid #e3f2fd;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: #42a5f5;
+            box-shadow: 0 0 0 0.2rem rgba(66, 165, 245, 0.25);
+        }
+        
+        .nav-tabs .nav-link {
+            border-radius: 10px 10px 0 0;
+            font-family: 'Kanit', sans-serif;
+            font-weight: 500;
+            color: #1565c0;
+        }
+        
+        .nav-tabs .nav-link.active {
+            background: linear-gradient(135deg, #81d4fa 0%, #fff59d 100%);
+            border-color: #81d4fa;
+            color: #1565c0;
+        }
+        
+        .badge {
+            border-radius: 8px;
+            font-weight: 500;
+        }
+        
+        .loading-overlay {
+            background: rgba(255, 255, 255, 0.9) !important;
+        }
+        
+        @media (max-width: 768px) {
+            .school-logo {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .system-title {
+                font-size: 1.5rem;
+            }
+            
+            .table-responsive {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <div class="header-section">
+        <div class="container text-center">
+            <img src="https://lh3.googleusercontent.com/d/1vQtWxoqhL4BWuOmDehWMGTqoRh63AThV" alt="โรงเรียนบ้านกิ่วพร้าว" class="school-logo mb-3">
+            <h1 class="system-title mb-2">ระบบทะเบียนคุมทุนการศึกษา</h1>
+            <h4 class="text-primary">โรงเรียนบ้านกิ่วพร้าว</h4>
+        </div>
+    </div>
+
+    <div class="container-fluid">
+        <!-- Navigation Tabs -->
+        <ul class="nav nav-tabs mb-4" id="mainTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="dashboard-tab" data-bs-toggle="tab" data-bs-target="#dashboard" type="button" role="tab">
+                    <i class="fas fa-chart-bar me-2"></i>แดชบอร์ด
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="students-tab" data-bs-toggle="tab" data-bs-target="#students" type="button" role="tab">
+                    <i class="fas fa-users me-2"></i>จัดการนักเรียน
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="scholarships-tab" data-bs-toggle="tab" data-bs-target="#scholarships" type="button" role="tab">
+                    <i class="fas fa-graduation-cap me-2"></i>จัดการทุนการศึกษา
+                </button>
+            </li>
+        </ul>
+
+        <!-- Tab Content -->
+        <div class="tab-content" id="mainTabContent">
+            <!-- Dashboard Tab -->
+            <div class="tab-pane fade show active" id="dashboard" role="tabpanel">
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-3">
+                        <label for="dashboardYearFilter" class="form-label">กรองตามปีการศึกษา:</label>
+                        <select class="form-select" id="dashboardYearFilter">
+                            <option value="">ทุกปีการศึกษา</option>
+                            <option value="2568">2568</option>
+                            <option value="2569">2569</option>
+                            <option value="2570">2570</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <!-- Students with Scholarships -->
+                    <div class="col-lg-6 mb-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="fas fa-check-circle me-2"></i>นักเรียนที่ได้รับทุนแล้ว</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>ชื่อ-นามสกุล</th>
+                                                <th>ชั้น</th>
+                                                <th>ปีการศึกษา</th>
+                                                <th>ประเภททุน</th>
+                                                <th>จำนวนเงิน</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="scholarshipStudentsTable">
+                                            <tr>
+                                                <td colspan="5" class="text-center">กำลังโหลดข้อมูล...</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <nav>
+                                    <ul class="pagination justify-content-center" id="scholarshipPagination"></ul>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Students without Scholarships -->
+                    <div class="col-lg-6 mb-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="fas fa-clock me-2"></i>นักเรียนที่ยังไม่ได้รับทุน</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>ชื่อ-นามสกุล</th>
+                                                <th>ชั้น</th>
+                                                <th>ปีการศึกษา</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="nonScholarshipStudentsTable">
+                                            <tr>
+                                                <td colspan="3" class="text-center">กำลังโหลดข้อมูล...</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <nav>
+                                    <ul class="pagination justify-content-center" id="nonScholarshipPagination"></ul>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Students Management Tab -->
+            <div class="tab-pane fade" id="students" role="tabpanel">
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-3">
+                        <label for="studentYearFilter" class="form-label">กรองตามปีการศึกษา:</label>
+                        <select class="form-select" id="studentYearFilter">
+                            <option value="">ทุกปีการศึกษา</option>
+                            <option value="2568">2568</option>
+                            <option value="2569">2569</option>
+                            <option value="2570">2570</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3 d-flex align-items-end gap-2">
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addStudentModal">
+                            <i class="fas fa-plus me-2"></i>เพิ่มนักเรียน
+                        </button>
+                        <button class="btn btn-success" id="downloadTemplateBtn">
+                            <i class="fas fa-download me-2"></i>ดาวน์โหลด Template CSV
+                        </button>
+                        <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#importStudentsModal">
+                            <i class="fas fa-upload me-2"></i>นำเข้าจาก CSV
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-users me-2"></i>รายชื่อนักเรียน</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>ชื่อ-นามสกุล</th>
+                                        <th>ชั้น</th>
+                                        <th>ปีการศึกษา</th>
+                                        <th>การดำเนินการ</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="studentsTable">
+                                    <tr>
+                                        <td colspan="4" class="text-center">กำลังโหลดข้อมูล...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <nav>
+                            <ul class="pagination justify-content-center" id="studentsPagination"></ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scholarships Management Tab -->
+            <div class="tab-pane fade" id="scholarships" role="tabpanel">
+                <div class="row mb-4">
+                    <div class="col-md-4 mb-3">
+                        <label for="scholarshipYearFilter" class="form-label">กรองตามปีการศึกษา:</label>
+                        <select class="form-select" id="scholarshipYearFilter">
+                            <option value="">ทุกปีการศึกษา</option>
+                            <option value="2568">2568</option>
+                            <option value="2569">2569</option>
+                            <option value="2570">2570</option>
+                        </select>
+                    </div>
+                    <div class="col-md-8 mb-3 d-flex align-items-end gap-2">
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addScholarshipModal">
+                            <i class="fas fa-plus me-2"></i>เพิ่มทุนการศึกษา
+                        </button>
+                        <button class="btn btn-success" id="exportExcelBtn">
+                            <i class="fas fa-file-excel me-2"></i>Export Excel
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-graduation-cap me-2"></i>รายการทุนการศึกษา</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>ชื่อ-นามสกุล</th>
+                                        <th>ชั้น</th>
+                                        <th>ปีการศึกษา</th>
+                                        <th>ประเภททุน</th>
+                                        <th>จำนวนเงิน</th>
+                                        <th>การดำเนินการ</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="scholarshipsTable">
+                                    <tr>
+                                        <td colspan="6" class="text-center">กำลังโหลดข้อมูล...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <nav>
+                            <ul class="pagination justify-content-center" id="scholarshipsPagination"></ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Student Modal -->
+    <div class="modal fade" id="addStudentModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">เพิ่มนักเรียน</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="addStudentForm">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="studentName" class="form-label">ชื่อ-นามสกุล</label>
+                            <input type="text" class="form-control" id="studentName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="studentClass" class="form-label">ชั้น</label>
+                            <input type="text" class="form-control" id="studentClass" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="studentYear" class="form-label">ปีการศึกษา</label>
+                            <select class="form-select" id="studentYear" required>
+                                <option value="">เลือกปีการศึกษา</option>
+                                <option value="2568">2568</option>
+                                <option value="2569">2569</option>
+                                <option value="2570">2570</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">ยกเลิก</button>
+                        <button type="submit" class="btn btn-primary">บันทึก</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Student Modal -->
+    <div class="modal fade" id="editStudentModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">แก้ไขข้อมูลนักเรียน</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="editStudentForm">
+                    <div class="modal-body">
+                        <input type="hidden" id="editStudentId">
+                        <div class="mb-3">
+                            <label for="editStudentName" class="form-label">ชื่อ-นามสกุล</label>
+                            <input type="text" class="form-control" id="editStudentName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editStudentClass" class="form-label">ชั้น</label>
+                            <input type="text" class="form-control" id="editStudentClass" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editStudentYear" class="form-label">ปีการศึกษา</label>
+                            <select class="form-select" id="editStudentYear" required>
+                                <option value="">เลือกปีการศึกษา</option>
+                                <option value="2568">2568</option>
+                                <option value="2569">2569</option>
+                                <option value="2570">2570</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">ยกเลิก</button>
+                        <button type="submit" class="btn btn-primary">บันทึกการแก้ไข</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Import Students Modal -->
+    <div class="modal fade" id="importStudentsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">นำเข้าข้อมูลนักเรียนจาก CSV</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="importStudentsForm">
+                    <div class="modal-body">
+                        <div class="alert alert-info">
+                            <h6><i class="fas fa-info-circle me-2"></i>คำแนะนำการใช้งาน:</h6>
+                            <ul class="mb-0">
+                                <li>ดาวน์โหลด Template CSV ก่อนการใช้งาน</li>
+                                <li>กรอกข้อมูลในไฟล์ CSV ตามรูปแบบที่กำหนด</li>
+                                <li>ไฟล์ต้องเป็นรูปแบบ CSV เท่านั้น</li>
+                                <li>ห้ามแก้ไขหัวตาราง (Header) ในไฟล์ Template</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="csvFile" class="form-label">เลือกไฟล์ CSV</label>
+                            <input type="file" class="form-control" id="csvFile" accept=".csv" required>
+                        </div>
+                        
+                        <div id="csvPreview" style="display: none;">
+                            <h6>ตัวอย่างข้อมูลที่จะนำเข้า:</h6>
+                            <div class="table-responsive">
+                                <table class="table table-sm table-bordered">
+                                    <thead id="csvPreviewHeader"></thead>
+                                    <tbody id="csvPreviewBody"></tbody>
+                                </table>
+                            </div>
+                            <div class="alert alert-warning">
+                                <small><strong>หมายเหตุ:</strong> แสดงเพียง 5 รายการแรก ระบบจะนำเข้าข้อมูลทั้งหมดในไฟล์</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">ยกเลิก</button>
+                        <button type="submit" class="btn btn-primary" id="importBtn" disabled>
+                            <i class="fas fa-upload me-2"></i>นำเข้าข้อมูล
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Scholarship Modal -->
+    <div class="modal fade" id="addScholarshipModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">เพิ่มทุนการศึกษา</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="addScholarshipForm">
+                    <div class="modal-body">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="scholarshipYear" class="form-label">ปีการศึกษา</label>
+                                <select class="form-select" id="scholarshipYear" required>
+                                    <option value="">เลือกปีการศึกษา</option>
+                                    <option value="2568">2568</option>
+                                    <option value="2569">2569</option>
+                                    <option value="2570">2570</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="scholarshipStudent" class="form-label">ชื่อ-นามสกุล</label>
+                                <select class="form-select" id="scholarshipStudent" required>
+                                    <option value="">เลือกนักเรียน</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="scholarshipType" class="form-label">ประเภททุน</label>
+                                <input type="text" class="form-control" id="scholarshipType" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="scholarshipAmount" class="form-label">จำนวนเงิน (บาท)</label>
+                                <input type="number" class="form-control" id="scholarshipAmount" required>
+                            </div>
+                        </div>
+                        
+                        <div id="bulkScholarshipContainer" style="display: none;">
+                            <hr>
+                            <h6>เพิ่มรายการทุนการศึกษาแบบกลุ่ม (สูงสุด 10 รายการ)</h6>
+                            <div id="bulkScholarshipList"></div>
+                            <button type="button" class="btn btn-outline-primary btn-sm" id="addBulkScholarshipBtn">
+                                <i class="fas fa-plus me-1"></i>เพิ่มรายการ
+                            </button>
+                        </div>
+                        
+                        <div class="form-check mt-3">
+                            <input class="form-check-input" type="checkbox" id="enableBulkMode">
+                            <label class="form-check-label" for="enableBulkMode">
+                                เพิ่มรายการแบบกลุ่ม (สูงสุด 10 รายการ)
+                            </label>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">ยกเลิก</button>
+                        <button type="submit" class="btn btn-primary">บันทึก</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Scholarship Modal -->
+    <div class="modal fade" id="editScholarshipModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">แก้ไขทุนการศึกษา</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="editScholarshipForm">
+                    <div class="modal-body">
+                        <input type="hidden" id="editScholarshipId">
+                        <div class="mb-3">
+                            <label for="editScholarshipYear" class="form-label">ปีการศึกษา</label>
+                            <select class="form-select" id="editScholarshipYear" required>
+                                <option value="">เลือกปีการศึกษา</option>
+                                <option value="2568">2568</option>
+                                <option value="2569">2569</option>
+                                <option value="2570">2570</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editScholarshipStudent" class="form-label">ชื่อ-นามสกุล</label>
+                            <select class="form-select" id="editScholarshipStudent" required>
+                                <option value="">เลือกนักเรียน</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editScholarshipType" class="form-label">ประเภททุน</label>
+                            <input type="text" class="form-control" id="editScholarshipType" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editScholarshipAmount" class="form-label">จำนวนเงิน (บาท)</label>
+                            <input type="number" class="form-control" id="editScholarshipAmount" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">ยกเลิก</button>
+                        <button type="submit" class="btn btn-primary">บันทึกการแก้ไข</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.32/dist/sweetalert2.all.min.js"></script>
+    <!-- Loading Overlay -->
+    <script src="https://cdn.jsdelivr.net/npm/gasparesganga-jquery-loading-overlay@2.1.7/dist/loadingoverlay.min.js"></script>
+    <!-- SheetJS for Excel Export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+    <!-- Firebase SDK v11+ -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js';
+        import { getDatabase, ref, push, set, get, remove, onValue, query, orderByChild, equalTo } from 'https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js';
+
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBfBYBvQYizNofWsacUzcaXkoLvJ9sdPbo",
+            authDomain: "studentscholarship-45969.firebaseapp.com",
+            databaseURL: "https://studentscholarship-45969-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "studentscholarship-45969",
+            storageBucket: "studentscholarship-45969.firebasestorage.app",
+            messagingSenderId: "499652401469",
+            appId: "1:499652401469:web:643a1effa33c3388544d54",
+            measurementId: "G-7Y7Q78TG1K"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+
+        // Global variables
+        let students = [];
+        let scholarships = [];
+        let currentStudentPage = 1;
+        let currentScholarshipPage = 1;
+        let currentDashboardScholarshipPage = 1;
+        let currentDashboardNonScholarshipPage = 1;
+        const itemsPerPage = 20;
+        let bulkScholarshipCount = 0;
+
+        // Initialize the application
+        $(document).ready(function() {
+            loadStudents();
+            loadScholarships();
+            setupEventListeners();
+        });
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Form submissions
+            $('#addStudentForm').on('submit', handleAddStudent);
+            $('#editStudentForm').on('submit', handleEditStudent);
+            $('#addScholarshipForm').on('submit', handleAddScholarship);
+            $('#editScholarshipForm').on('submit', handleEditScholarship);
+
+            // Filter changes
+            $('#studentYearFilter').on('change', () => {
+                currentStudentPage = 1;
+                displayStudents();
+            });
+
+            $('#scholarshipYearFilter').on('change', () => {
+                currentScholarshipPage = 1;
+                displayScholarships();
+            });
+
+            $('#dashboardYearFilter').on('change', () => {
+                currentDashboardScholarshipPage = 1;
+                currentDashboardNonScholarshipPage = 1;
+                displayDashboard();
+            });
+
+            // Scholarship year change
+            $('#scholarshipYear').on('change', loadStudentsForScholarship);
+            $('#editScholarshipYear').on('change', loadStudentsForEditScholarship);
+
+            // Bulk scholarship mode
+            $('#enableBulkMode').on('change', function() {
+                if (this.checked) {
+                    $('#bulkScholarshipContainer').show();
+                    addBulkScholarshipRow();
+                } else {
+                    $('#bulkScholarshipContainer').hide();
+                    $('#bulkScholarshipList').empty();
+                    bulkScholarshipCount = 0;
+                }
+            });
+
+            $('#addBulkScholarshipBtn').on('click', addBulkScholarshipRow);
+
+            // Export Excel
+            $('#exportExcelBtn').on('click', exportToExcel);
+
+            // CSV Template and Import
+            $('#downloadTemplateBtn').on('click', downloadCSVTemplate);
+            $('#csvFile').on('change', handleCSVFileSelect);
+            $('#importStudentsForm').on('submit', handleCSVImport);
+        }
+
+        // Load students from Firebase
+        function loadStudents() {
+            $.LoadingOverlay("show");
+            const studentsRef = ref(database, 'students');
+            
+            onValue(studentsRef, (snapshot) => {
+                students = [];
+                if (snapshot.exists()) {
+                    snapshot.forEach((childSnapshot) => {
+                        students.push({
+                            id: childSnapshot.key,
+                            ...childSnapshot.val()
+                        });
+                    });
+                }
+                displayStudents();
+                displayDashboard();
+                $.LoadingOverlay("hide");
+            });
+        }
+
+        // Load scholarships from Firebase
+        function loadScholarships() {
+            const scholarshipsRef = ref(database, 'scholarships');
+            
+            onValue(scholarshipsRef, (snapshot) => {
+                scholarships = [];
+                if (snapshot.exists()) {
+                    snapshot.forEach((childSnapshot) => {
+                        scholarships.push({
+                            id: childSnapshot.key,
+                            ...childSnapshot.val()
+                        });
+                    });
+                }
+                displayScholarships();
+                displayDashboard();
+            });
+        }
+
+        // Display students table
+        function displayStudents() {
+            const yearFilter = $('#studentYearFilter').val();
+            let filteredStudents = students;
+
+            if (yearFilter) {
+                filteredStudents = students.filter(student => student.year === yearFilter);
+            }
+
+            // Sort by newest first (reverse order)
+            filteredStudents.sort((a, b) => {
+                // If students have timestamps, use them, otherwise use array order
+                if (a.timestamp && b.timestamp) {
+                    return b.timestamp - a.timestamp;
+                }
+                // Fallback to reverse array order (newest added last becomes first)
+                return students.indexOf(b) - students.indexOf(a);
+            });
+
+            const totalPages = Math.ceil(filteredStudents.length / itemsPerPage);
+            const startIndex = (currentStudentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const pageStudents = filteredStudents.slice(startIndex, endIndex);
+
+            let tableHTML = '';
+            if (pageStudents.length === 0) {
+                tableHTML = '<tr><td colspan="4" class="text-center">ไม่พบข้อมูลนักเรียน</td></tr>';
+            } else {
+                pageStudents.forEach(student => {
+                    tableHTML += `
+                        <tr>
+                            <td>${student.name}</td>
+                            <td>${student.class}</td>
+                            <td>${student.year}</td>
+                            <td>
+                                <button class="btn btn-warning btn-sm me-1" onclick="editStudent('${student.id}')">
+                                    <i class="fas fa-edit"></i> แก้ไข
+                                </button>
+                                <button class="btn btn-danger btn-sm" onclick="deleteStudent('${student.id}')">
+                                    <i class="fas fa-trash"></i> ลบ
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                });
+            }
+
+            $('#studentsTable').html(tableHTML);
+            displayPagination('#studentsPagination', totalPages, currentStudentPage, (page) => {
+                currentStudentPage = page;
+                displayStudents();
+            });
+        }
+
+        // Display scholarships table
+        function displayScholarships() {
+            const yearFilter = $('#scholarshipYearFilter').val();
+            let filteredScholarships = scholarships;
+
+            if (yearFilter) {
+                filteredScholarships = scholarships.filter(scholarship => scholarship.year === yearFilter);
+            }
+
+            // Sort by newest first (reverse order)
+            filteredScholarships.sort((a, b) => {
+                // If scholarships have timestamps, use them, otherwise use array order
+                if (a.timestamp && b.timestamp) {
+                    return b.timestamp - a.timestamp;
+                }
+                // Fallback to reverse array order (newest added last becomes first)
+                return scholarships.indexOf(b) - scholarships.indexOf(a);
+            });
+
+            const totalPages = Math.ceil(filteredScholarships.length / itemsPerPage);
+            const startIndex = (currentScholarshipPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const pageScholarships = filteredScholarships.slice(startIndex, endIndex);
+
+            let tableHTML = '';
+            if (pageScholarships.length === 0) {
+                tableHTML = '<tr><td colspan="6" class="text-center">ไม่พบข้อมูลทุนการศึกษา</td></tr>';
+            } else {
+                pageScholarships.forEach(scholarship => {
+                    const student = students.find(s => s.id === scholarship.studentId);
+                    const studentName = student ? student.name : 'ไม่พบข้อมูล';
+                    const studentClass = student ? student.class : 'ไม่พบข้อมูล';
+
+                    tableHTML += `
+                        <tr>
+                            <td>${studentName}</td>
+                            <td>${studentClass}</td>
+                            <td>${scholarship.year}</td>
+                            <td>${scholarship.type}</td>
+                            <td>${Number(scholarship.amount).toLocaleString()} บาท</td>
+                            <td>
+                                <button class="btn btn-warning btn-sm me-1" onclick="editScholarship('${scholarship.id}')">
+                                    <i class="fas fa-edit"></i> แก้ไข
+                                </button>
+                                <button class="btn btn-danger btn-sm" onclick="deleteScholarship('${scholarship.id}')">
+                                    <i class="fas fa-trash"></i> ลบ
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                });
+            }
+
+            $('#scholarshipsTable').html(tableHTML);
+            displayPagination('#scholarshipsPagination', totalPages, currentScholarshipPage, (page) => {
+                currentScholarshipPage = page;
+                displayScholarships();
+            });
+        }
+
+        // Display dashboard
+        function displayDashboard() {
+            const yearFilter = $('#dashboardYearFilter').val();
+            
+            // Students with scholarships
+            let studentsWithScholarships = [];
+            scholarships.forEach(scholarship => {
+                if (!yearFilter || scholarship.year === yearFilter) {
+                    const student = students.find(s => s.id === scholarship.studentId);
+                    if (student) {
+                        studentsWithScholarships.push({
+                            ...student,
+                            scholarshipType: scholarship.type,
+                            scholarshipAmount: scholarship.amount,
+                            scholarshipYear: scholarship.year
+                        });
+                    }
+                }
+            });
+
+            // Students without scholarships
+            const scholarshipStudentIds = scholarships.map(s => s.studentId);
+            let studentsWithoutScholarships = students.filter(student => {
+                if (yearFilter && student.year !== yearFilter) return false;
+                return !scholarshipStudentIds.includes(student.id);
+            });
+
+            displayScholarshipStudentsTable(studentsWithScholarships);
+            displayNonScholarshipStudentsTable(studentsWithoutScholarships);
+        }
+
+        // Display students with scholarships table
+        function displayScholarshipStudentsTable(studentsWithScholarships) {
+            // Sort by newest first (reverse order)
+            studentsWithScholarships.sort((a, b) => {
+                // If students have timestamps, use them, otherwise use array order
+                if (a.timestamp && b.timestamp) {
+                    return b.timestamp - a.timestamp;
+                }
+                // Fallback to reverse array order (newest added last becomes first)
+                return students.indexOf(b) - students.indexOf(a);
+            });
+
+            const totalPages = Math.ceil(studentsWithScholarships.length / itemsPerPage);
+            const startIndex = (currentDashboardScholarshipPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const pageStudents = studentsWithScholarships.slice(startIndex, endIndex);
+
+            let tableHTML = '';
+            if (pageStudents.length === 0) {
+                tableHTML = '<tr><td colspan="5" class="text-center">ไม่พบข้อมูลนักเรียนที่ได้รับทุน</td></tr>';
+            } else {
+                pageStudents.forEach(student => {
+                    tableHTML += `
+                        <tr>
+                            <td>${student.name}</td>
+                            <td>${student.class}</td>
+                            <td>${student.scholarshipYear}</td>
+                            <td>${student.scholarshipType}</td>
+                            <td>${Number(student.scholarshipAmount).toLocaleString()} บาท</td>
+                        </tr>
+                    `;
+                });
+            }
+
+            $('#scholarshipStudentsTable').html(tableHTML);
+            displayPagination('#scholarshipPagination', totalPages, currentDashboardScholarshipPage, (page) => {
+                currentDashboardScholarshipPage = page;
+                displayDashboard();
+            });
+        }
+
+        // Display students without scholarships table
+        function displayNonScholarshipStudentsTable(studentsWithoutScholarships) {
+            // Sort by newest first (reverse order)
+            studentsWithoutScholarships.sort((a, b) => {
+                // If students have timestamps, use them, otherwise use array order
+                if (a.timestamp && b.timestamp) {
+                    return b.timestamp - a.timestamp;
+                }
+                // Fallback to reverse array order (newest added last becomes first)
+                return students.indexOf(b) - students.indexOf(a);
+            });
+
+            const totalPages = Math.ceil(studentsWithoutScholarships.length / itemsPerPage);
+            const startIndex = (currentDashboardNonScholarshipPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const pageStudents = studentsWithoutScholarships.slice(startIndex, endIndex);
+
+            let tableHTML = '';
+            if (pageStudents.length === 0) {
+                tableHTML = '<tr><td colspan="3" class="text-center">ไม่พบข้อมูลนักเรียนที่ยังไม่ได้รับทุน</td></tr>';
+            } else {
+                pageStudents.forEach(student => {
+                    tableHTML += `
+                        <tr>
+                            <td>${student.name}</td>
+                            <td>${student.class}</td>
+                            <td>${student.year}</td>
+                        </tr>
+                    `;
+                });
+            }
+
+            $('#nonScholarshipStudentsTable').html(tableHTML);
+            displayPagination('#nonScholarshipPagination', totalPages, currentDashboardNonScholarshipPage, (page) => {
+                currentDashboardNonScholarshipPage = page;
+                displayDashboard();
+            });
+        }
+
+        // Display pagination
+        function displayPagination(containerId, totalPages, currentPage, onPageClick) {
+            let paginationHTML = '';
+            
+            if (totalPages <= 1) {
+                $(containerId).html('');
+                return;
+            }
+
+            // Previous button
+            if (currentPage > 1) {
+                paginationHTML += `<li class="page-item"><a class="page-link" href="#" data-page="${currentPage - 1}">ก่อนหน้า</a></li>`;
+            }
+
+            // Page numbers
+            let startPage = Math.max(1, currentPage - 2);
+            let endPage = Math.min(totalPages, currentPage + 2);
+
+            if (startPage > 1) {
+                paginationHTML += `<li class="page-item"><a class="page-link" href="#" data-page="1">1</a></li>`;
+                if (startPage > 2) {
+                    paginationHTML += `<li class="page-item disabled"><span class="page-link">...</span></li>`;
+                }
+            }
+
+            for (let i = startPage; i <= endPage; i++) {
+                const activeClass = i === currentPage ? 'active' : '';
+                paginationHTML += `<li class="page-item ${activeClass}"><a class="page-link" href="#" data-page="${i}">${i}</a></li>`;
+            }
+
+            if (endPage < totalPages) {
+                if (endPage < totalPages - 1) {
+                    paginationHTML += `<li class="page-item disabled"><span class="page-link">...</span></li>`;
+                }
+                paginationHTML += `<li class="page-item"><a class="page-link" href="#" data-page="${totalPages}">${totalPages}</a></li>`;
+            }
+
+            // Next button
+            if (currentPage < totalPages) {
+                paginationHTML += `<li class="page-item"><a class="page-link" href="#" data-page="${currentPage + 1}">ถัดไป</a></li>`;
+            }
+
+            $(containerId).html(paginationHTML);
+
+            // Add click event listeners
+            $(containerId + ' .page-link').on('click', function(e) {
+                e.preventDefault();
+                const page = parseInt($(this).data('page'));
+                if (page && page !== currentPage) {
+                    onPageClick(page);
+                }
+            });
+        }
+
+        // Handle add student
+        function handleAddStudent(e) {
+            e.preventDefault();
+            
+            const studentData = {
+                name: $('#studentName').val().trim(),
+                class: $('#studentClass').val().trim(),
+                year: $('#studentYear').val(),
+                timestamp: Date.now()
+            };
+
+            if (!studentData.name || !studentData.class || !studentData.year) {
+                Swal.fire('ข้อผิดพลาด', 'กรุณากรอกข้อมูลให้ครบถ้วน', 'error');
+                return;
+            }
+
+            $.LoadingOverlay("show");
+            
+            const studentsRef = ref(database, 'students');
+            const newStudentRef = push(studentsRef);
+            
+            set(newStudentRef, studentData)
+                .then(() => {
+                    $.LoadingOverlay("hide");
+                    Swal.fire('สำเร็จ', 'เพิ่มนักเรียนเรียบร้อยแล้ว', 'success');
+                    $('#addStudentModal').modal('hide');
+                    $('#addStudentForm')[0].reset();
+                })
+                .catch((error) => {
+                    $.LoadingOverlay("hide");
+                    Swal.fire('ข้อผิดพลาด', 'ไม่สามารถเพิ่มนักเรียนได้: ' + error.message, 'error');
+                });
+        }
+
+        // Handle edit student
+        function handleEditStudent(e) {
+            e.preventDefault();
+            
+            const studentId = $('#editStudentId').val();
+            const studentData = {
+                name: $('#editStudentName').val().trim(),
+                class: $('#editStudentClass').val().trim(),
+                year: $('#editStudentYear').val(),
+                timestamp: Date.now()
+            };
+
+            if (!studentData.name || !studentData.class || !studentData.year) {
+                Swal.fire('ข้อผิดพลาด', 'กรุณากรอกข้อมูลให้ครบถ้วน', 'error');
+                return;
+            }
+
+            $.LoadingOverlay("show");
+            
+            const studentRef = ref(database, `students/${studentId}`);
+            
+            set(studentRef, studentData)
+                .then(() => {
+                    $.LoadingOverlay("hide");
+                    Swal.fire('สำเร็จ', 'แก้ไขข้อมูลนักเรียนเรียบร้อยแล้ว', 'success');
+                    $('#editStudentModal').modal('hide');
+                })
+                .catch((error) => {
+                    $.LoadingOverlay("hide");
+                    Swal.fire('ข้อผิดพลาด', 'ไม่สามารถแก้ไขข้อมูลนักเรียนได้: ' + error.message, 'error');
+                });
+        }
+
+        // Handle add scholarship
+        function handleAddScholarship(e) {
+            e.preventDefault();
+            
+            const isBulkMode = $('#enableBulkMode').is(':checked');
+            
+            if (isBulkMode) {
+                handleBulkScholarshipAdd();
+            } else {
+                handleSingleScholarshipAdd();
+            }
+        }
+
+        // Handle single scholarship add
+        function handleSingleScholarshipAdd() {
+            const scholarshipData = {
+                year: $('#scholarshipYear').val(),
+                studentId: $('#scholarshipStudent').val(),
+                type: $('#scholarshipType').val().trim(),
+                amount: parseFloat($('#scholarshipAmount').val()),
+                timestamp: Date.now()
+            };
+
+            if (!scholarshipData.year || !scholarshipData.studentId || !scholarshipData.type || !scholarshipData.amount) {
+                Swal.fire('ข้อผิดพลาด', 'กรุณากรอกข้อมูลให้ครบถ้วน', 'error');
+                return;
+            }
+
+            // Check if student already has scholarship
+            const existingScholarship = scholarships.find(s => s.studentId === scholarshipData.studentId);
+            if (existingScholarship) {
+                Swal.fire('ข้อผิดพลาด', 'นักเรียนคนนี้ได้รับทุนการศึกษาแล้ว', 'error');
+                return;
+            }
+
+            $.LoadingOverlay("show");
+            
+            const scholarshipsRef = ref(database, 'scholarships');
+            const newScholarshipRef = push(scholarshipsRef);
+            
+            set(newScholarshipRef, scholarshipData)
+                .then(() => {
+                    $.LoadingOverlay("hide");
+                    Swal.fire('สำเร็จ', 'เพิ่มทุนการศึกษาเรียบร้อยแล้ว', 'success');
+                    $('#addScholarshipModal').modal('hide');
+                    $('#addScholarshipForm')[0].reset();
+                    $('#bulkScholarshipContainer').hide();
+                    $('#enableBulkMode').prop('checked', false);
+                    $('#bulkScholarshipList').empty();
+                    bulkScholarshipCount = 0;
+                })
+                .catch((error) => {
+                    $.LoadingOverlay("hide");
+                    Swal.fire('ข้อผิดพลาด', 'ไม่สามารถเพิ่มทุนการศึกษาได้: ' + error.message, 'error');
+                });
+        }
+
+        // Handle bulk scholarship add
+        function handleBulkScholarshipAdd() {
+            const scholarshipsToAdd = [];
+            const year = $('#scholarshipYear').val();
+            
+            if (!year) {
+                Swal.fire('ข้อผิดพลาด', 'กรุณาเลือกปีการศึกษา', 'error');
+                return;
+            }
+
+            // Collect main scholarship data
+            const mainScholarship = {
+                year: year,
+                studentId: $('#scholarshipStudent').val(),
+                type: $('#scholarshipType').val().trim(),
+                amount: parseFloat($('#scholarshipAmount').val()),
+                timestamp: Date.now()
+            };
+
+            if (mainScholarship.studentId && mainScholarship.type && mainScholarship.amount) {
+                scholarshipsToAdd.push(mainScholarship);
+            }
+
+            // Collect bulk scholarship data
+            $('.bulk-scholarship-row').each(function() {
+                const studentId = $(this).find('.bulk-student').val();
+                const type = $(this).find('.bulk-type').val().trim();
+                const amount = parseFloat($(this).find('.bulk-amount').val());
+
+                if (studentId && type && amount) {
+                    scholarshipsToAdd.push({
+                        year: year,
+                        studentId: studentId,
+                        type: type,
+                        amount: amount,
+                        timestamp: Date.now()
+                    });
+                }
+            });
+
+            if (scholarshipsToAdd.length === 0) {
+                Swal.fire('ข้อผิดพลาด', 'กรุณากรอกข้อมูลอย่างน้อย 1 รายการ', 'error');
+                return;
+            }
+
+            // Check for duplicate students
+            const studentIds = scholarshipsToAdd.map(s => s.studentId);
+            const duplicateIds = studentIds.filter((id, index) => studentIds.indexOf(id) !== index);
+            if (duplicateIds.length > 0) {
+                Swal.fire('ข้อผิดพลาด', 'มีนักเรียนซ้ำกันในรายการ', 'error');
+                return;
+            }
+
+            // Check if any student already has scholarship
+            const existingStudentIds = scholarships.map(s => s.studentId);
+            const conflictIds = studentIds.filter(id => existingStudentIds.includes(id));
+            if (conflictIds.length > 0) {
+                Swal.fire('ข้อผิดพลาด', 'มีนักเรียนที่ได้รับทุนการศึกษาแล้วในรายการ', 'error');
+                return;
+            }
+
+            $.LoadingOverlay("show");
+
+            // Add scholarships to Firebase
+            const promises = scholarshipsToAdd.map(scholarshipData => {
+                const scholarshipsRef = ref(database, 'scholarships');
+                const newScholarshipRef = push(scholarshipsRef);
+                return set(newScholarshipRef, scholarshipData);
+            });
+
+            Promise.all(promises)
+                .then(() => {
+                    $.LoadingOverlay("hide");
+                    Swal.fire('สำเร็จ', `เพิ่มทุนการศึกษา ${scholarshipsToAdd.length} รายการเรียบร้อยแล้ว`, 'success');
+                    $('#addScholarshipModal').modal('hide');
+                    $('#addScholarshipForm')[0].reset();
+                    $('#bulkScholarshipContainer').hide();
+                    $('#enableBulkMode').prop('checked', false);
+                    $('#bulkScholarshipList').empty();
+                    bulkScholarshipCount = 0;
+                })
+                .catch((error) => {
+                    $.LoadingOverlay("hide");
+                    Swal.fire('ข้อผิดพลาด', 'ไม่สามารถเพิ่มทุนการศึกษาได้: ' + error.message, 'error');
+                });
+        }
+
+        // Handle edit scholarship
+        function handleEditScholarship(e) {
+            e.preventDefault();
+            
+            const scholarshipId = $('#editScholarshipId').val();
+            const scholarshipData = {
+                year: $('#editScholarshipYear').val(),
+                studentId: $('#editScholarshipStudent').val(),
+                type: $('#editScholarshipType').val().trim(),
+                amount: parseFloat($('#editScholarshipAmount').val()),
+                timestamp: Date.now()
+            };
+
+            if (!scholarshipData.year || !scholarshipData.studentId || !scholarshipData.type || !scholarshipData.amount) {
+                Swal.fire('ข้อผิดพลาด', 'กรุณากรอกข้อมูลให้ครบถ้วน', 'error');
+                return;
+            }
+
+            $.LoadingOverlay("show");
+            
+            const scholarshipRef = ref(database, `scholarships/${scholarshipId}`);
+            
+            set(scholarshipRef, scholarshipData)
+                .then(() => {
+                    $.LoadingOverlay("hide");
+                    Swal.fire('สำเร็จ', 'แก้ไขทุนการศึกษาเรียบร้อยแล้ว', 'success');
+                    $('#editScholarshipModal').modal('hide');
+                })
+                .catch((error) => {
+                    $.LoadingOverlay("hide");
+                    Swal.fire('ข้อผิดพลาด', 'ไม่สามารถแก้ไขทุนการศึกษาได้: ' + error.message, 'error');
+                });
+        }
+
+        // Load students for scholarship dropdown
+        function loadStudentsForScholarship() {
+            const year = $('#scholarshipYear').val();
+            const studentSelect = $('#scholarshipStudent');
+            
+            studentSelect.html('<option value="">เลือกนักเรียน</option>');
+            
+            if (year) {
+                const yearStudents = students.filter(student => student.year === year);
+                const scholarshipStudentIds = scholarships.map(s => s.studentId);
+                const availableStudents = yearStudents.filter(student => !scholarshipStudentIds.includes(student.id));
+                
+                availableStudents.forEach(student => {
+                    studentSelect.append(`<option value="${student.id}">${student.name} (${student.class})</option>`);
+                });
+            }
+        }
+
+        // Load students for edit scholarship dropdown
+        function loadStudentsForEditScholarship() {
+            const year = $('#editScholarshipYear').val();
+            const studentSelect = $('#editScholarshipStudent');
+            const currentScholarshipId = $('#editScholarshipId').val();
+            
+            studentSelect.html('<option value="">เลือกนักเรียน</option>');
+            
+            if (year) {
+                const yearStudents = students.filter(student => student.year === year);
+                const scholarshipStudentIds = scholarships
+                    .filter(s => s.id !== currentScholarshipId)
+                    .map(s => s.studentId);
+                const availableStudents = yearStudents.filter(student => !scholarshipStudentIds.includes(student.id));
+                
+                availableStudents.forEach(student => {
+                    studentSelect.append(`<option value="${student.id}">${student.name} (${student.class})</option>`);
+                });
+            }
+        }
+
+        // Add bulk scholarship row
+        function addBulkScholarshipRow() {
+            if (bulkScholarshipCount >= 9) { // 9 because main form counts as 1
+                Swal.fire('ข้อจำกัด', 'สามารถเพิ่มได้สูงสุด 10 รายการ', 'warning');
+                return;
+            }
+
+            const year = $('#scholarshipYear').val();
+            if (!year) {
+                Swal.fire('ข้อผิดพลาด', 'กรุณาเลือกปีการศึกษาก่อน', 'error');
+                return;
+            }
+
+            const yearStudents = students.filter(student => student.year === year);
+            const scholarshipStudentIds = scholarships.map(s => s.studentId);
+            const availableStudents = yearStudents.filter(student => !scholarshipStudentIds.includes(student.id));
+
+            let studentOptions = '<option value="">เลือกนักเรียน</option>';
+            availableStudents.forEach(student => {
+                studentOptions += `<option value="${student.id}">${student.name} (${student.class})</option>`;
+            });
+
+            const rowHTML = `
+                <div class="bulk-scholarship-row mb-3 p-3 border rounded">
+                    <div class="row">
+                        <div class="col-md-4 mb-2">
+                            <select class="form-select bulk-student" required>
+                                ${studentOptions}
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-2">
+                            <input type="text" class="form-control bulk-type" placeholder="ประเภททุน" required>
+                        </div>
+                        <div class="col-md-3 mb-2">
+                            <input type="number" class="form-control bulk-amount" placeholder="จำนวนเงิน" required>
+                        </div>
+                        <div class="col-md-2 mb-2">
+                            <button type="button" class="btn btn-danger btn-sm remove-bulk-row">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            $('#bulkScholarshipList').append(rowHTML);
+            bulkScholarshipCount++;
+
+            // Add remove event listener
+            $('.remove-bulk-row').last().on('click', function() {
+                $(this).closest('.bulk-scholarship-row').remove();
+                bulkScholarshipCount--;
+            });
+        }
+
+        // Export to Excel
+        function exportToExcel() {
+            const yearFilter = $('#scholarshipYearFilter').val();
+            
+            if (!yearFilter) {
+                Swal.fire('ข้อผิดพลาด', 'กรุณาเลือกปีการศึกษาที่ต้องการ Export', 'error');
+                return;
+            }
+
+            const filteredScholarships = scholarships.filter(scholarship => scholarship.year === yearFilter);
+            
+            if (filteredScholarships.length === 0) {
+                Swal.fire('ข้อผิดพลาด', 'ไม่พบข้อมูลทุนการศึกษาในปีที่เลือก', 'error');
+                return;
+            }
+
+            const exportData = filteredScholarships.map(scholarship => {
+                const student = students.find(s => s.id === scholarship.studentId);
+                return {
+                    'ชื่อ-นามสกุล': student ? student.name : 'ไม่พบข้อมูล',
+                    'ชั้น': student ? student.class : 'ไม่พบข้อมูล',
+                    'ปีการศึกษา': scholarship.year,
+                    'ประเภททุน': scholarship.type,
+                    'จำนวนเงิน': scholarship.amount
+                };
+            });
+
+            const ws = XLSX.utils.json_to_sheet(exportData);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, `ทุนการศึกษา ${yearFilter}`);
+            
+            XLSX.writeFile(wb, `ทุนการศึกษา_${yearFilter}.xlsx`);
+            
+            Swal.fire('สำเร็จ', 'ส่งออกไฟล์ Excel เรียบร้อยแล้ว', 'success');
+        }
+
+        // Download CSV Template
+        function downloadCSVTemplate() {
+            const templateData = [
+                {
+                    'ชื่อ-นามสกุล': 'นายสมชาย ใจดี',
+                    'ชั้น': 'ม.1/1',
+                    'ปีการศึกษา': '2568'
+                },
+                {
+                    'ชื่อ-นามสกุล': 'นางสาวสมหญิง รักเรียน',
+                    'ชั้น': 'ม.2/2',
+                    'ปีการศึกษา': '2568'
+                },
+                {
+                    'ชื่อ-นามสกุล': 'นายสมศักดิ์ ขยันเรียน',
+                    'ชั้น': 'ม.3/1',
+                    'ปีการศึกษา': '2569'
+                }
+            ];
+
+            const ws = XLSX.utils.json_to_sheet(templateData);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'Template');
+            
+            XLSX.writeFile(wb, 'Template_นักเรียน.csv');
+            
+            Swal.fire({
+                title: 'ดาวน์โหลดสำเร็จ',
+                text: 'ไฟล์ Template CSV ถูกดาวน์โหลดแล้ว กรุณากรอกข้อมูลตามรูปแบบที่กำหนด',
+                icon: 'success',
+                confirmButtonText: 'ตกลง'
+            });
+        }
+
+        // Handle CSV file selection
+        function handleCSVFileSelect(event) {
+            const file = event.target.files[0];
+            if (!file) {
+                $('#csvPreview').hide();
+                $('#importBtn').prop('disabled', true);
+                return;
+            }
+
+            if (file.type !== 'text/csv' && !file.name.endsWith('.csv')) {
+                Swal.fire('ข้อผิดพลาด', 'กรุณาเลือกไฟล์ CSV เท่านั้น', 'error');
+                $('#csvFile').val('');
+                $('#csvPreview').hide();
+                $('#importBtn').prop('disabled', true);
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const csv = e.target.result;
+                    const lines = csv.split('\n').filter(line => line.trim());
+                    
+                    if (lines.length < 2) {
+                        throw new Error('ไฟล์ CSV ต้องมีข้อมูลอย่างน้อย 1 แถว');
+                    }
+
+                    const headers = lines[0].split(',').map(h => h.trim().replace(/"/g, ''));
+                    const expectedHeaders = ['ชื่อ-นามสกุล', 'ชั้น', 'ปีการศึกษา'];
+                    
+                    // Check headers
+                    const headersMatch = expectedHeaders.every(header => headers.includes(header));
+                    if (!headersMatch) {
+                        throw new Error('รูปแบบไฟล์ไม่ถูกต้อง กรุณาใช้ Template ที่ดาวน์โหลด');
+                    }
+
+                    // Preview data
+                    let headerHTML = '<tr>';
+                    headers.forEach(header => {
+                        headerHTML += `<th>${header}</th>`;
+                    });
+                    headerHTML += '</tr>';
+                    $('#csvPreviewHeader').html(headerHTML);
+
+                    let bodyHTML = '';
+                    const previewLines = lines.slice(1, 6); // Show first 5 rows
+                    previewLines.forEach(line => {
+                        const cells = line.split(',').map(cell => cell.trim().replace(/"/g, ''));
+                        bodyHTML += '<tr>';
+                        cells.forEach(cell => {
+                            bodyHTML += `<td>${cell}</td>`;
+                        });
+                        bodyHTML += '</tr>';
+                    });
+                    $('#csvPreviewBody').html(bodyHTML);
+
+                    $('#csvPreview').show();
+                    $('#importBtn').prop('disabled', false);
+
+                } catch (error) {
+                    Swal.fire('ข้อผิดพลาด', error.message, 'error');
+                    $('#csvFile').val('');
+                    $('#csvPreview').hide();
+                    $('#importBtn').prop('disabled', true);
+                }
+            };
+            reader.readAsText(file, 'UTF-8');
+        }
+
+        // Handle CSV import
+        function handleCSVImport(e) {
+            e.preventDefault();
+            
+            const file = $('#csvFile')[0].files[0];
+            if (!file) {
+                Swal.fire('ข้อผิดพลาด', 'กรุณาเลือกไฟล์ CSV', 'error');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const csv = e.target.result;
+                    const lines = csv.split('\n').filter(line => line.trim());
+                    const headers = lines[0].split(',').map(h => h.trim().replace(/"/g, ''));
+                    
+                    const studentsToImport = [];
+                    const errors = [];
+
+                    for (let i = 1; i < lines.length; i++) {
+                        const cells = lines[i].split(',').map(cell => cell.trim().replace(/"/g, ''));
+                        
+                        if (cells.length < 3) continue;
+
+                        const nameIndex = headers.indexOf('ชื่อ-นามสกุล');
+                        const classIndex = headers.indexOf('ชั้น');
+                        const yearIndex = headers.indexOf('ปีการศึกษา');
+
+                        const name = cells[nameIndex]?.trim();
+                        const studentClass = cells[classIndex]?.trim();
+                        const year = cells[yearIndex]?.trim();
+
+                        if (!name || !studentClass || !year) {
+                            errors.push(`แถวที่ ${i + 1}: ข้อมูลไม่ครบถ้วน`);
+                            continue;
+                        }
+
+                        if (!['2568', '2569', '2570'].includes(year)) {
+                            errors.push(`แถวที่ ${i + 1}: ปีการศึกษาไม่ถูกต้อง (${year})`);
+                            continue;
+                        }
+
+                        // Check for duplicate names in existing data
+                        const existingStudent = students.find(s => 
+                            s.name.toLowerCase() === name.toLowerCase() && 
+                            s.year === year
+                        );
+                        
+                        if (existingStudent) {
+                            errors.push(`แถวที่ ${i + 1}: นักเรียน "${name}" ปีการศึกษา ${year} มีอยู่แล้ว`);
+                            continue;
+                        }
+
+                        // Check for duplicates in import data
+                        const duplicateInImport = studentsToImport.find(s => 
+                            s.name.toLowerCase() === name.toLowerCase() && 
+                            s.year === year
+                        );
+                        
+                        if (duplicateInImport) {
+                            errors.push(`แถวที่ ${i + 1}: นักเรียน "${name}" ซ้ำกันในไฟล์`);
+                            continue;
+                        }
+
+                        studentsToImport.push({
+                            name: name,
+                            class: studentClass,
+                            year: year,
+                            timestamp: Date.now()
+                        });
+                    }
+
+                    if (errors.length > 0) {
+                        let errorMessage = 'พบข้อผิดพลาดในการนำเข้าข้อมูล:\n\n';
+                        errors.slice(0, 10).forEach(error => {
+                            errorMessage += '• ' + error + '\n';
+                        });
+                        if (errors.length > 10) {
+                            errorMessage += `\n... และอีก ${errors.length - 10} ข้อผิดพลาด`;
+                        }
+                        
+                        Swal.fire({
+                            title: 'พบข้อผิดพลาด',
+                            text: errorMessage,
+                            icon: 'error',
+                            confirmButtonText: 'ตกลง'
+                        });
+                        return;
+                    }
+
+                    if (studentsToImport.length === 0) {
+                        Swal.fire('ข้อผิดพลาด', 'ไม่พบข้อมูลที่ถูกต้องสำหรับการนำเข้า', 'error');
+                        return;
+                    }
+
+                    // Confirm import
+                    Swal.fire({
+                        title: 'ยืนยันการนำเข้า',
+                        text: `พบข้อมูลนักเรียน ${studentsToImport.length} รายการ ต้องการนำเข้าหรือไม่?`,
+                        icon: 'question',
+                        showCancelButton: true,
+                        confirmButtonText: 'นำเข้า',
+                        cancelButtonText: 'ยกเลิก'
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            importStudentsToFirebase(studentsToImport);
+                        }
+                    });
+
+                } catch (error) {
+                    Swal.fire('ข้อผิดพลาด', 'ไม่สามารถอ่านไฟล์ CSV ได้: ' + error.message, 'error');
+                }
+            };
+            reader.readAsText(file, 'UTF-8');
+        }
+
+        // Import students to Firebase
+        function importStudentsToFirebase(studentsToImport) {
+            $.LoadingOverlay("show");
+
+            const promises = studentsToImport.map(studentData => {
+                const studentsRef = ref(database, 'students');
+                const newStudentRef = push(studentsRef);
+                return set(newStudentRef, studentData);
+            });
+
+            Promise.all(promises)
+                .then(() => {
+                    $.LoadingOverlay("hide");
+                    Swal.fire({
+                        title: 'นำเข้าสำเร็จ',
+                        text: `นำเข้าข้อมูลนักเรียน ${studentsToImport.length} รายการเรียบร้อยแล้ว`,
+                        icon: 'success',
+                        confirmButtonText: 'ตกลง'
+                    });
+                    $('#importStudentsModal').modal('hide');
+                    $('#importStudentsForm')[0].reset();
+                    $('#csvPreview').hide();
+                    $('#importBtn').prop('disabled', true);
+                })
+                .catch((error) => {
+                    $.LoadingOverlay("hide");
+                    Swal.fire('ข้อผิดพลาด', 'ไม่สามารถนำเข้าข้อมูลได้: ' + error.message, 'error');
+                });
+        }
+
+        // Edit student function (global)
+        window.editStudent = function(studentId) {
+            const student = students.find(s => s.id === studentId);
+            if (student) {
+                $('#editStudentId').val(student.id);
+                $('#editStudentName').val(student.name);
+                $('#editStudentClass').val(student.class);
+                $('#editStudentYear').val(student.year);
+                $('#editStudentModal').modal('show');
+            }
+        };
+
+        // Delete student function (global)
+        window.deleteStudent = function(studentId) {
+            const student = students.find(s => s.id === studentId);
+            if (!student) return;
+
+            // Check if student has scholarship
+            const hasScholarship = scholarships.some(s => s.studentId === studentId);
+            if (hasScholarship) {
+                Swal.fire('ไม่สามารถลบได้', 'นักเรียนคนนี้มีทุนการศึกษา กรุณาลบทุนการศึกษาก่อน', 'error');
+                return;
+            }
+
+            Swal.fire({
+                title: 'ยืนยันการลบ',
+                text: `คุณต้องการลบนักเรียน "${student.name}" หรือไม่?`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'ลบ',
+                cancelButtonText: 'ยกเลิก'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.LoadingOverlay("show");
+                    
+                    const studentRef = ref(database, `students/${studentId}`);
+                    remove(studentRef)
+                        .then(() => {
+                            $.LoadingOverlay("hide");
+                            Swal.fire('สำเร็จ', 'ลบนักเรียนเรียบร้อยแล้ว', 'success');
+                        })
+                        .catch((error) => {
+                            $.LoadingOverlay("hide");
+                            Swal.fire('ข้อผิดพลาด', 'ไม่สามารถลบนักเรียนได้: ' + error.message, 'error');
+                        });
+                }
+            });
+        };
+
+        // Edit scholarship function (global)
+        window.editScholarship = function(scholarshipId) {
+            const scholarship = scholarships.find(s => s.id === scholarshipId);
+            if (scholarship) {
+                $('#editScholarshipId').val(scholarship.id);
+                $('#editScholarshipYear').val(scholarship.year);
+                $('#editScholarshipType').val(scholarship.type);
+                $('#editScholarshipAmount').val(scholarship.amount);
+                
+                // Load students and set selected student
+                setTimeout(() => {
+                    loadStudentsForEditScholarship();
+                    $('#editScholarshipStudent').val(scholarship.studentId);
+                }, 100);
+                
+                $('#editScholarshipModal').modal('show');
+            }
+        };
+
+        // Delete scholarship function (global)
+        window.deleteScholarship = function(scholarshipId) {
+            const scholarship = scholarships.find(s => s.id === scholarshipId);
+            if (!scholarship) return;
+
+            const student = students.find(s => s.id === scholarship.studentId);
+            const studentName = student ? student.name : 'ไม่พบข้อมูล';
+
+            Swal.fire({
+                title: 'ยืนยันการลบ',
+                text: `คุณต้องการลบทุนการศึกษาของ "${studentName}" หรือไม่?`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'ลบ',
+                cancelButtonText: 'ยกเลิก'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.LoadingOverlay("show");
+                    
+                    const scholarshipRef = ref(database, `scholarships/${scholarshipId}`);
+                    remove(scholarshipRef)
+                        .then(() => {
+                            $.LoadingOverlay("hide");
+                            Swal.fire('สำเร็จ', 'ลบทุนการศึกษาเรียบร้อยแล้ว', 'success');
+                        })
+                        .catch((error) => {
+                            $.LoadingOverlay("hide");
+                            Swal.fire('ข้อผิดพลาด', 'ไม่สามารถลบทุนการศึกษาได้: ' + error.message, 'error');
+                        });
+                }
+            });
+        };
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99076c7e32504dbc',t:'MTc2MDc4NDA5Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
