@@ -776,14 +776,60 @@
                 filteredStudents = students.filter(student => student.year === yearFilter);
             }
 
-            // Sort by newest first (reverse order)
+            // Sort by class level (อ.1 to ป.6) then by name
             filteredStudents.sort((a, b) => {
-                // If students have timestamps, use them, otherwise use array order
-                if (a.timestamp && b.timestamp) {
-                    return b.timestamp - a.timestamp;
+                // Extract class level for sorting
+                const getClassOrder = (className) => {
+                    if (!className) return 999;
+                    
+                    const classStr = className.toLowerCase();
+                    
+                    // อนุบาล (อ.)
+                    if (classStr.includes('อ.') || classStr.includes('อนุบาล')) {
+                        const match = classStr.match(/อ\.?(\d+)|อนุบาล\s*(\d+)/);
+                        if (match) {
+                            const num = parseInt(match[1] || match[2]);
+                            return num; // อ.1 = 1, อ.2 = 2, อ.3 = 3
+                        }
+                        return 1;
+                    }
+                    
+                    // ประถม (ป.)
+                    if (classStr.includes('ป.') || classStr.includes('ประถม')) {
+                        const match = classStr.match(/ป\.?(\d+)|ประถม\s*(\d+)/);
+                        if (match) {
+                            const num = parseInt(match[1] || match[2]);
+                            return 10 + num; // ป.1 = 11, ป.2 = 12, ..., ป.6 = 16
+                        }
+                        return 11;
+                    }
+                    
+                    // มัธยม (ม.)
+                    if (classStr.includes('ม.') || classStr.includes('มัธยม')) {
+                        const match = classStr.match(/ม\.?(\d+)|มัธยม\s*(\d+)/);
+                        if (match) {
+                            const num = parseInt(match[1] || match[2]);
+                            return 20 + num; // ม.1 = 21, ม.2 = 22, ..., ม.6 = 26
+                        }
+                        return 21;
+                    }
+                    
+                    return 999; // Unknown format goes to end
+                };
+
+                const classOrderA = getClassOrder(a.class);
+                const classOrderB = getClassOrder(b.class);
+                
+                if (classOrderA !== classOrderB) {
+                    return classOrderA - classOrderB;
                 }
-                // Fallback to reverse array order (newest added last becomes first)
-                return students.indexOf(b) - students.indexOf(a);
+                
+                // If same class level, sort by class name then by student name
+                if (a.class !== b.class) {
+                    return a.class.localeCompare(b.class, 'th');
+                }
+                
+                return a.name.localeCompare(b.name, 'th');
             });
 
             const totalPages = Math.ceil(filteredStudents.length / itemsPerPage);
@@ -815,6 +861,10 @@
             }
 
             $('#studentsTable').html(tableHTML);
+            
+            // Update student count display
+            updateStudentCountDisplay(filteredStudents.length, yearFilter);
+            
             displayPagination('#studentsPagination', totalPages, currentStudentPage, (page) => {
                 currentStudentPage = page;
                 displayStudents();
@@ -990,6 +1040,26 @@
                 currentDashboardNonScholarshipPage = page;
                 displayDashboard();
             });
+        }
+
+        // Update student count display
+        function updateStudentCountDisplay(count, yearFilter) {
+            const yearText = yearFilter ? `ปีการศึกษา ${yearFilter}` : 'ทุกปีการศึกษา';
+            const countText = `จำนวนนักเรียน: ${count.toLocaleString()} คน (${yearText})`;
+            
+            // Update or create count display
+            let countElement = $('#studentCountDisplay');
+            if (countElement.length === 0) {
+                // Create count display element
+                const countHTML = `
+                    <div id="studentCountDisplay" class="alert alert-info mb-3">
+                        <i class="fas fa-users me-2"></i><span id="studentCountText">${countText}</span>
+                    </div>
+                `;
+                $('.card-body', '#students').prepend(countHTML);
+            } else {
+                $('#studentCountText').text(countText);
+            }
         }
 
         // Display pagination
@@ -1776,5 +1846,5 @@
             });
         };
     </script>
-<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99076c7e32504dbc',t:'MTc2MDc4NDA5Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99077e5cf4a581a4',t:'MTc2MDc4NDgyNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
